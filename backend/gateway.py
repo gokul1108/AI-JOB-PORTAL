@@ -4,18 +4,19 @@ It owns CORS and reverse-proxies each path prefix to the service that handles
 it. The browser never talks to :8001-:8004 directly, so we configure CORS in
 exactly one place and services stay internal.
 
-  /auth/*                         -> auth-service      (:8001)
-  /jobs/*, /applications/*        -> jobs-service      (:8002)
-  /interview/*                    -> interview-service (:8004)
+  /auth/*                         -> auth-service      (:9001)
+  /jobs/*, /applications/*        -> jobs-service      (:9002)
+  /interview/*                    -> interview-service (:9004)
+  /devops/*                       -> devops_agent      (:9005)
 
-screening-service (:8003) is intentionally NOT proxied — only jobs-service
+screening-service (:9003) is intentionally NOT proxied — only jobs-service
 calls it, server-to-server, during the apply flow.
 """
 import httpx
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
-from common.config import AUTH_URL, INTERVIEW_URL, JOBS_URL
+from common.config import AUTH_URL, DEVOPS_AGENT_URL, INTERVIEW_URL, JOBS_URL
 
 # Longest-prefix match wins, so order matters less, but keep it readable.
 ROUTES = {
@@ -23,6 +24,7 @@ ROUTES = {
     "/jobs": JOBS_URL,
     "/applications": JOBS_URL,
     "/interview": INTERVIEW_URL,
+    "/devops": DEVOPS_AGENT_URL,
 }
 
 # Hop-by-hop headers must not be forwarded (RFC 7230 §6.1).

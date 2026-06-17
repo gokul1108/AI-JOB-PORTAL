@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Launch the whole backend: 4 services behind 1 gateway.
+# Launch the whole backend: 5 services behind 1 gateway.
 # Each service runs on its own port; the gateway (:8000) is what the frontend hits.
 #
 #   ./start_all.sh
@@ -28,6 +28,7 @@ start auth-service      services.auth.main:app       9001
 start jobs-service      services.jobs.main:app       9002
 start screening-service services.screening.main:app  9003
 start interview-service services.interview.main:app  9004
+start devops-agent      services.devops_agent.main:app 9005
 start gateway           gateway:app                  8000
 
 echo

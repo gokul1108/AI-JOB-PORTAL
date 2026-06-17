@@ -28,6 +28,18 @@ AUTH_URL = os.environ.get("AUTH_URL", "http://localhost:9001")
 JOBS_URL = os.environ.get("JOBS_URL", "http://localhost:9002")
 SCREENING_URL = os.environ.get("SCREENING_URL", "http://localhost:9003")
 INTERVIEW_URL = os.environ.get("INTERVIEW_URL", "http://localhost:9004")
+DEVOPS_AGENT_URL = os.environ.get("DEVOPS_AGENT_URL", "http://localhost:9005")
+
+# devops_agent skeleton controls. These are intentionally generic until the
+# service grows real agent behavior.
+DEVOPS_AGENT_ENABLED = os.environ.get("DEVOPS_AGENT_ENABLED", "true").lower() in (
+    "1",
+    "true",
+    "yes",
+    "on",
+)
+DEVOPS_AGENT_TIMEOUT_SECONDS = int(os.environ.get("DEVOPS_AGENT_TIMEOUT_SECONDS", "120"))
+DEVOPS_AGENT_MAX_STEPS = int(os.environ.get("DEVOPS_AGENT_MAX_STEPS", "5"))
 
 # Frontend origin allowed through CORS (gateway only — services sit behind it).
 FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "http://localhost:5173")

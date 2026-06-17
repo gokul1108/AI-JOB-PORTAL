@@ -1,9 +1,27 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth.jsx";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const toolsRef = useRef(null);
+
+  useEffect(() => {
+    function onPointerDown(e) {
+      if (toolsRef.current && !toolsRef.current.contains(e.target)) {
+        setToolsOpen(false);
+      }
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, []);
+
+  useEffect(() => {
+    setToolsOpen(false);
+  }, [location.pathname]);
 
   function handleLogout() {
     logout();
@@ -16,6 +34,12 @@ export default function Navbar() {
         ? "text-brand-300 bg-brand-400/10 ring-1 ring-brand-400/30"
         : "text-slate-400 hover:text-white hover:bg-white/5"
     }`;
+  const toolsActive = location.pathname === "/devops-agent";
+  const toolsButtonClass = `inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all ${
+    toolsActive || toolsOpen
+      ? "text-brand-300 bg-brand-400/10 ring-1 ring-brand-400/30"
+      : "text-slate-400 hover:text-white hover:bg-white/5"
+  }`;
 
   return (
     <header className="sticky top-0 z-20 border-b border-white/8 bg-[#0a0f1e]/85 backdrop-blur-xl shadow-lg shadow-black/40">
@@ -65,9 +89,63 @@ export default function Navbar() {
             </NavLink>
           )}
           {user?.role === "recruiter" && (
-            <NavLink to="/recruiter" className={linkClass}>
-              Recruiter
-            </NavLink>
+            <>
+              <NavLink to="/recruiter" className={linkClass}>
+                Recruiter
+              </NavLink>
+              <div className="relative" ref={toolsRef}>
+                <button
+                  type="button"
+                  className={toolsButtonClass}
+                  onClick={() => setToolsOpen((open) => !open)}
+                  aria-expanded={toolsOpen}
+                  aria-haspopup="menu"
+                >
+                  Platform Engineering
+                  <svg
+                    viewBox="0 0 20 20"
+                    className={`h-4 w-4 transition-transform ${toolsOpen ? "rotate-180" : ""}`}
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </button>
+
+                {toolsOpen && (
+                  <div
+                    className="absolute right-0 top-full z-30 mt-2 w-72 rounded-xl border border-white/10 bg-[#0a0f1e]/95 p-2 shadow-2xl shadow-black/50 backdrop-blur-xl"
+                    role="menu"
+                  >
+                    <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      Platform Engineering
+                    </p>
+                    <NavLink
+                      to="/devops-agent"
+                      className={({ isActive }) =>
+                        `block rounded-lg px-3 py-3 transition-all ${
+                          isActive
+                            ? "bg-brand-400/10 text-brand-200 ring-1 ring-brand-400/30"
+                            : "text-slate-300 hover:bg-white/5 hover:text-white"
+                        }`
+                      }
+                      role="menuitem"
+                    >
+                      <span className="block text-sm font-semibold">
+                        HireVoice Deployment Assistant
+                      </span>
+                      <span className="mt-0.5 block text-xs text-slate-500">
+                        Deployment assets for HireVoice services
+                      </span>
+                    </NavLink>
+                  </div>
+                )}
+              </div>
+            </>
           )}
 
           {user ? (

@@ -1,4 +1,4 @@
-# Launch the whole backend on Windows: 4 services behind 1 gateway.
+# Launch the whole backend on Windows: 5 services behind 1 gateway.
 # Each service runs on its own port; the gateway (:8000) is what the frontend hits.
 #
 #   ./start_all.ps1
@@ -23,6 +23,7 @@ $services = @(
     @{ Name = "jobs-service";      Module = "services.jobs.main:app";      Port = 9002 },
     @{ Name = "screening-service"; Module = "services.screening.main:app"; Port = 9003 },
     @{ Name = "interview-service"; Module = "services.interview.main:app"; Port = 9004 },
+    @{ Name = "devops-agent";      Module = "services.devops_agent.main:app"; Port = 9005 },
     @{ Name = "gateway";           Module = "gateway:app";                 Port = 8000 }
 )
 

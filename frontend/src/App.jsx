@@ -13,6 +13,7 @@ import CandidateDashboard from "./pages/CandidateDashboard.jsx";
 import RecruiterDashboard from "./pages/RecruiterDashboard.jsx";
 import NewJob from "./pages/NewJob.jsx";
 import JobApplicants from "./pages/JobApplicants.jsx";
+import DevOpsAgent from "./pages/DevOpsAgent.jsx";
 
 // Gate a route on being logged in (and optionally on a role).
 function Protected({ children, role }) {
@@ -92,6 +93,14 @@ export default function App() {
             element={
               <Protected role="recruiter">
                 <JobApplicants />
+              </Protected>
+            }
+          />
+          <Route
+            path="/devops-agent"
+            element={
+              <Protected role="recruiter">
+                <DevOpsAgent />
               </Protected>
             }
           />
